@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>D&D MATERIAL</title>
+<style>
+:root{--navy:#101827;--navy2:#1b293d;--silver:#c5cbd3;--silver2:#eef1f5;--ink:#172033;--muted:#718096;--line:#dce2e9;--bg:#f3f5f8;--white:#fff;--accent:#9ba9ba}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--ink)}
+header{background:linear-gradient(140deg,#0c1422,#26364b);color:white;padding:22px 18px 25px;border-bottom:3px solid #aeb7c2}
+.brand{font-size:30px;font-weight:900;letter-spacing:1px;color:#dce1e8;text-shadow:0 1px 1px #fff,0 3px 8px #000}
+.brand span{color:#9da8b6}
+.tag{color:#c2cad4;font-size:12px;margin-top:5px;letter-spacing:1.5px}
+header p{font-size:13px;color:#c7d0dc;margin:15px 0 0}
+main{max-width:900px;margin:auto;padding:16px}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:15px;box-shadow:0 3px 12px #18243a0a}
+h2{font-size:18px;margin:0 0 14px;color:#1c2a3d}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px;color:#465367}
+input,select{width:100%;padding:12px;border:1px solid #cbd3dd;border-radius:10px;background:#fff;font-size:16px;color:#172033}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid .full{grid-column:1/-1}
+button{border:0;border-radius:11px;padding:13px 16px;font-size:15px;font-weight:700;cursor:pointer}
+.primary{width:100%;background:linear-gradient(135deg,#26364b,#101827);color:#fff;margin-top:16px}
+.secondary{background:#e9edf2;color:#26364b}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.module{background:#f0f3f7;border:1px solid #d8dfe7;color:#26364b;text-align:left;min-height:58px}
+.module.active{background:#17263b;color:#fff;border-color:#17263b}
+.hint{font-size:12px;color:var(--muted);line-height:1.5;margin-top:8px}
+.result{display:none}
+.metric{background:#f1f4f7;border-radius:12px;padding:13px;margin:7px 0}
+.metric strong{display:block;font-size:23px;color:#1c2d43;margin-top:4px}
+.metric small{color:#667386}
+.result-list{padding-left:19px;line-height:1.8;font-size:14px}
+.total{font-size:25px;font-weight:800;color:#1d3048}
+footer{text-align:center;padding:15px;color:#7b8797;font-size:11px}
+@media(min-width:650px){.module-grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">D&D <span>MATERIAL</span></div>
+  <div class="tag">CALCULADORA DE MATERIALES</div>
+  <p>Calidad en cada detalle · Herramienta de apoyo para tus proyectos</p>
+</header>
+<main>
+<section class="panel">
+<h2>1. Selecciona el trabajo</h2>
+<div class="module-grid" id="modules">
+<button class="module active" data-module="plafon">Plafones</button>
+<button class="module" data-module="muro">Muros</button>
+<button class="module" data-module="forro">Forros</button>
+<button class="module" data-module="estructura">Estructuras</button>
+<button class="module" data-module="mueble">Muebles y alacenas</button>
+<button class="module" data-module="durock">Fibrocemento y Durock</button>
+<button class="module" data-module="acabado">Empastado y acabados</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>2. Medidas y configuración</h2>
+<div class="grid">
+<div><label id="labL">Largo (m)</label><input id="largo" type="number" min="0" step="0.01" value="4"></div>
+<div><label id="labW">Ancho (m)</label><input id="ancho" type="number" min="0" step="0.01" value="3"></div>
+<div id="heightBox"><label>Altura (m)</label><input id="alto" type="number" min="0" step="0.01" value="2.5"></div>
+<div id="spacingBox"><label>Separación de perfiles (cm)</label><input id="separacion" type="number" min="1" step="0.1" value="40.6"></div>
+<div id="facesBox"><label>Caras de panel</label><select id="caras"><option value="1">Una cara</option><option value="2">Dos caras</option></select></div>
+<div id="layersBox"><label>Capas por cara</label><select id="capas"><option value="1">Una capa</option><option value="2">Dos capas</option></select></div>
+<div id="sheetsBox"><label>Medida de placa</label><select id="placa"><option value="2.9768">1.22 × 2.44 m</option><option value="3.72">1.22 × 3.05 m</option></select></div>
+<div id="wasteBox"><label>Desperdicio (%)</label><input id="desperdicio" type="number" min="0" value="10"></div>
+<div id="profileBox"><label>Largo comercial de perfil (m)</label><select id="perfil"><option value="3.05">3.05 m</option><option value="4.10">4.10 m</option></select></div>
+<div id="shelfBox" style="display:none"><label>Número de repisas</label><input id="repisas" type="number" min="0" value="4"></div>
+<div id="verticalBox" style="display:none"><label>Postes verticales (piezas)</label><input id="verticales" type="number" min="0" value="6"></div>
+<div id="horizontalBox" style="display:none"><label>Filas horizontales de refuerzo</label><input id="horizontales" type="number" min="0" value="5"></div>
+<div id="depthBox" style="display:none"><label>Travesaños de profundidad por nivel</label><input id="travesanos" type="number" min="0" value="2"></div>
+<div id="facesFurniture" style="display:none"><label>Superficies a forrar</label><select id="carasMueble"><option value="1">Una cara</option><option value="2">Dos caras</option></select></div>
+<div id="finishBox" style="display:none"><label>Tipo de acabado</label><select id="acabadoTipo"><option value="ready">Ready Mix</option><option value="base">Basecoat</option><option value="malla">Malla / cinta</option></select></div>
+<div id="suspendedBox" style="display:none"><label>Sistema de plafón</label><select id="sistema"><option value="suspendido">Suspendido</option><option value="bastidor">Bastidor fijado a muros</option></select></div>
+</div>
+<p class="hint" id="moduleHint">Introduce las dimensiones en metros. La separación de perfiles se expresa en centímetros.</p>
+<button class="primary" id="calculate">CALCULAR MATERIALES</button>
+</section>
+
+<section class="panel">
+<h2>3. Precios (opcional)</h2>
+<div class="grid">
+<div><label>Precio por placa ($)</label><input id="precioPlaca" type="number" min="0" step="0.01" placeholder="Ej. 220"></div>
+<div><label>Precio por perfil ($)</label><input id="precioPerfil" type="number" min="0" step="0.01" placeholder="Ej. 105.42"></div>
+<div><label>Precio Ready Mix / cubeta ($)</label><input id="precioReady" type="number" min="0" step="0.01" placeholder="Opcional"></div>
+<div><label>Mano de obra ($)</label><input id="manoObra" type="number" min="0" step="0.01" placeholder="Opcional"></div>
+</div>
+<p class="hint">Los precios son editables. El total se calcula solo con los precios que captures.</p>
+</section>
+
+<section class="panel result" id="result">
+<h2>4. Resultado estimado</h2>
+<div class="grid">
+<div class="metric"><small>Área de trabajo</small><strong id="areaOut">0 m²</strong></div>
+<div class="metric"><small>Placas necesarias</small><strong id="placasOut">0</strong></div>
+<div class="metric"><small>Perfiles comerciales</small><strong id="perfilesOut">0</strong></div>
+<div class="metric"><small>Metros lineales de perfil</small><strong id="metrosOut">0 m</strong></div>
+</div>
+<ul class="result-list" id="details"></ul>
+<div class="metric"><small>Presupuesto con precios capturados</small><div class="total" id="totalOut">$0.00</div></div>
+<p class="hint" id="warning"></p>
+<button class="secondary" onclick="window.print()">Imprimir / Guardar PDF</button>
+</section>
+</main>
+<footer>D&D MATERIAL · Estimaciones orientativas. Verifica el sistema, calibre, cargas y especificaciones del fabricante antes de instalar.</footer>
+
+<script>
+let current="plafon";
+const $=id=>document.getElementById(id);
+const num=id=>Math.max(0,Number($(id).value)||0);
+const ceil=n=>Math.ceil(n);
+const money=n=>n.toLocaleString("es-MX",{style:"currency",currency:"MXN"});
+function show(id,yes){$(id).style.display=yes?"block":"none"}
+function setModule(m){
+ current=m;
+ document.querySelectorAll(".module").forEach(b=>b.classList.toggle("active",b.dataset.module===m));
+ show("heightBox",!["estructura","acabado"].includes(m));
+ show("spacingBox",["plafon","muro","forro","durock"].includes(m));
+ show("facesBox",["muro","forro","durock"].includes(m));
+ show("layersBox",["muro","forro","durock"].includes(m));
+ show("profileBox",!["acabado"].includes(m));
+ show("shelfBox",m==="mueble");
+ show("verticalBox",m==="mueble");
+ show("horizontalBox",m==="mueble");
+ show("depthBox",m==="mueble");
+ show("facesFurniture",m==="mueble");
+ show("finishBox",m==="acabado");
+ show("suspendedBox",m==="plafon");
+ $("labL").textContent=m==="mueble"?"Largo (cm)":m==="estructura"?"Metros lineales":"Largo (m)";
+ $("labW").textContent=m==="mueble"?"Profundidad (cm)":m==="estructura"?"Cantidad de líneas":"Ancho (m)";
+ $("moduleHint").textContent={
+ plafon:"Plafón: calcula placas, perfiles secundarios, canales de carga y, si es suspendido, colgantes estimados.",
+ muro:"Muro: calcula paneles por caras y capas, postes verticales y canales superior e inferior.",
+ forro:"Forro: cálculo orientativo de placas y bastidor para revestir una superficie.",
+ estructura:"Estructuras: introduce metros lineales y calcula piezas comerciales según el largo elegido.",
+ mueble:"Muebles: medidas en centímetros. Ajusta postes, filas de refuerzo, repisas y travesaños según el diseño y la carga.",
+ durock:"Durock y fibrocemento: estima placas y bastidor. Respeta las separaciones del fabricante según el sistema.",
+ acabado:"Acabados: estima área y consumibles de manera orientativa. El rendimiento cambia según producto y espesor."
+ }[m];
+ $("result").style.display="none";
+}
+document.querySelectorAll(".module").forEach(b=>b.addEventListener("click",()=>setModule(b.dataset.module)));
+$("calculate").addEventListener("click",calculate);
+function calculate(){
+ let L=num("largo"),W=num("ancho"),H=num("alto"),s=Math.max(1,num("separacion"))/100;
+ let waste=1+num("desperdicio")/100, board=num("placa"),profileLen=Number($("perfil").value);
+ let area=0,boardArea=0,linear=0,details=[],extras=0;
+ if(current==="estructura"){
+   linear=L; const qty=ceil(linear/profileLen);
+   area=linear; boardArea=0;
+   details.push(`Longitud total solicitada: ${linear.toFixed(2)} m.`);
+   details.push(`Piezas comerciales de ${profileLen.toFixed(2)} m: ${qty}.`);
+   render(area,0,qty,linear,details,qty*num("precioPerfil")); return;
+ }
+ if(current==="plafon"){
+   area=L*W; boardArea=area;
+   let secondary=area/s;
+   let load=area/1.22;
+   let perimeter=2*(L+W);
+   linear=secondary+load+perimeter;
+   details.push(`Perfiles secundarios estimados: ${secondary.toFixed(2)} m lineales.`);
+   details.push(`Canales de carga estimados: ${load.toFixed(2)} m lineales (modulación orientativa de 1.22 m).`);
+   details.push(`Canal perimetral: ${perimeter.toFixed(2)} m lineales.`);
+   if($("sistema").value==="suspendido"){
+     let hangers=ceil(area/(1.22*1.22));
+     details.push(`Puntos de suspensión estimados: ${hangers}. Verifica separación y anclajes del sistema.`);
+   } else details.push("Sistema de bastidor fijado a muros: revisar anclajes y claros antes de instalar.");
+ }else if(["muro","durock"].includes(current)){
+   area=L*H; let faces=num("caras"),layers=num("capas");
+   boardArea=area*faces*layers;
+   let studs=(ceil(L/s)+1)*H;
+   let tracks=2*L;
+   linear=studs+tracks;
+   details.push(`Postes verticales estimados: ${ceil(L/s)+1} piezas de ${H.toFixed(2)} m.`);
+   details.push(`Canal superior e inferior: ${tracks.toFixed(2)} m lineales.`);
+   details.push(`Paneles considerados: ${faces} cara(s) × ${layers} capa(s).`);
+ }else if(current==="forro"){
+   area=L*H; boardArea=area*num("caras")*num("capas");
+   let studs=(ceil(L/s)+1)*H,tracks=2*L;
+   linear=studs+tracks;
+   details.push(`Postes de bastidor estimados: ${(ceil(L/s)+1)} piezas.`);
+   details.push(`Canales de remate: ${tracks.toFixed(2)} m lineales.`);
+ }else if(current==="mueble"){
+   // Las dimensiones de este módulo se capturan en centímetros.
+   let w=L/100,d=W/100,h=H/100;
+   area=w*h;
+   let verticals=num("verticales"),rows=num("horizontales"),shelves=num("repisas"),cross=num("travesanos");
+   linear=verticals*h+rows*w+cross*d*(shelves+1);
+   boardArea=(2*w*h+2*d*h+w*d*2+shelves*w*d)*num("carasMueble");
+   details.push(`Postes verticales: ${verticals} × ${h.toFixed(2)} m.`);
+   details.push(`Filas horizontales: ${rows} × ${w.toFixed(2)} m.`);
+   details.push(`Travesaños de profundidad: ${cross*(shelves+1)} × ${d.toFixed(2)} m.`);
+   details.push(`Repisas: ${shelves}. Superficie de panel estimada: ${boardArea.toFixed(2)} m².`);
+   details.push("El cálculo no sustituye el diseño de refuerzos: ajusta la estructura al peso, claro y tipo de placa.");
+ }else if(current==="acabado"){
+   area=L*W;
+   let type=$("acabadoTipo").value;
+   if(type==="ready"){extras=ceil(area/25);details.push(`Ready Mix estimado: ${extras} cubeta(s), suponiendo rendimiento aproximado de 25 m² por cubeta.`);}
+   if(type==="base"){extras=ceil(area/5);details.push(`Basecoat estimado: ${extras} saco(s), suponiendo rendimiento aproximado de 5 m² por saco.`);}
+   if(type==="malla"){extras=ceil((2*(L+W))/45);details.push(`Cinta/malla: revisar longitud real de juntas; referencia de rollo de 45 m: ${extras} rollo(s).`);}
+   boardArea=0;linear=0;
+ }
+ let boards=ceil(boardArea*waste/board);
+ let profiles=ceil(linear*waste/profileLen);
+ details.unshift(`Área de referencia: ${area.toFixed(2)} m².`);
+ if(boardArea>0)details.push(`Superficie de panel con desperdicio: ${(boardArea*waste).toFixed(2)} m².`);
+ if(current!=="acabado")details.push(`Perfiles calculados con ${num("desperdicio")}% de margen.`);
+ let cost=boards*num("precioPlaca")+profiles*num("precioPerfil")+extras*num("precioReady")+num("manoObra");
+ render(area,boards,profiles,linear,details,cost);
+}
+function render(area,boards,profiles,linear,details,cost){
+ $("areaOut").textContent=area.toFixed(2)+(current==="estructura"?" m lineales":" m²");
+ $("placasOut").textContent=boards;
+ $("perfilesOut").textContent=profiles;
+ $("metrosOut").textContent=linear.toFixed(2)+" m";
+ $("details").innerHTML=details.map(x=>"<li>"+x+"</li>").join("");
+ $("totalOut").textContent=money(cost);
+ $("warning").textContent="Estimación preliminar. Los resultados pueden variar por cortes, orientación de placas, puertas, ventanas, claros, cargas, calibre, tipo de perfil y especificaciones del fabricante. Los rendimientos de acabados son aproximados.";
+ $("result").style.display="block";
+ $("result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+setModule("plafon");
+</script>
+</body>
+</html>
